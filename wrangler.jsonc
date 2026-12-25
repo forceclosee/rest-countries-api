@@ -1,8 +1,0 @@
-{
-	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "rest-countries-api",
-	"compatibility_date": "2026-12-24",
-	"compatibility_flags": ["nodejs_compat"],
-	"main": "@tanstack/react-start/server-entry",
-	"previews": {}
-}
