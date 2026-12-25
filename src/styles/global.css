@@ -1,1 +1,112 @@
 @import "tailwindcss";
+
+:root {
+	&[data-theme="light"] {
+		color-scheme: light;
+	}
+
+	&[data-theme="dark"] {
+		color-scheme: dark;
+	}
+}
+
+@theme {
+	/* fonts */
+	--font-sans: "Nunito Sans Variable", sans-serif;
+
+	/* color */
+	--color-bg-page: light-dark(oklch(0.9924 0 0), oklch(0.2882 0.0252 243.46));
+	--color-bg-element: light-dark(oklch(1 0 0), oklch(0.3362 0.0283 246.95));
+
+	--color-text: light-dark(oklch(0.1942 0.0076 229.32), oklch(1 0 0));
+	--color-text-inverse: light-dark(oklch(1 0 0), oklch(0.1942 0.0076 229.32));
+
+	--color-text-error: light-dark(var(--color-red-900), var(--color-red-400));
+
+	--color-shadow: oklch(0.14 0.0076 229.32 / 0.2);
+
+	/* spacing */
+	--spacing-fluid-450: clamp(
+		1rem,
+		0.4221rem +
+		2.4653vw,
+		2rem
+	); /* 1rem - 2rem */
+	--spacing-fluid-620-r: clamp(
+		1.5rem,
+		1.7588rem +
+		-0.4044vw,
+		1.75rem
+	); /* 1.75rem - 1.5rem */
+}
+
+@layer base {
+	/* 	RESET */
+	html {
+		/* Reserve scrollbar area */
+		scrollbar-gutter: stable;
+		/* Enable smooth scrolling for anchor links */
+		@media (prefers-reduced-motion: no-preference) {
+			scroll-behavior: smooth;
+		}
+		/* Enable keywords animations */
+		interpolate-size: allow-keywords;
+	}
+
+	body {
+		/* Improve text rendering */
+		-webkit-font-smoothing: antialiased;
+		/* hide horizontal overflow */
+		overflow-x: hidden;
+		/* set default font */
+		font-family: var(--font-sans);
+		/* set-default line height */
+		line-height: 1.5;
+
+		@supports (overflow-x: clip) {
+			overflow-x: clip;
+		}
+	}
+
+	/* remove vertical white space for some element */
+	@supports (text-box: trim-both cap text) {
+		h1,
+		h2,
+		h3,
+		label,
+		li,
+		button,
+		a {
+			text-box: trim-both cap text;
+		}
+	}
+
+	/* Improve media defaults */
+	img,
+	picture,
+	video,
+	canvas,
+	svg {
+		display: block;
+		inline-size: 100%;
+	}
+
+	/* improve focus styles */
+	:focus-visible {
+		outline-offset: 3px;
+		outline-style: solid;
+		outline-width: 3px;
+		outline-color: var(--color-text);
+	}
+}
+
+@utility squircle {
+	corner-shape: squircle;
+}
+
+@utility trim-capital {
+	text-box: trim-both cap alphabetic;
+}
+@utility trim-text {
+	text-box: trim-both cap text;
+}
