@@ -1,5 +1,7 @@
 import {
 	HeadContent,
+	Outlet,
+	ScriptOnce,
 	Scripts,
 	createRootRouteWithContext,
 } from "@tanstack/react-router";
@@ -13,6 +15,9 @@ import globalCss from "#/styles/global.css?url";
 
 import type { QueryClient } from "@tanstack/react-query";
 import { site } from "#/lib/site";
+
+import "@fontsource-variable/nunito-sans";
+import { theme } from "#/lib/theme";
 
 interface MyRouterContext {
 	queryClient: QueryClient;
@@ -81,12 +86,22 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 			},
 		],
 	}),
-	shellComponent: RootDocument,
+	component: RootComponent,
 });
+
+function RootComponent() {
+	return (
+		<RootDocument>
+			<ThemeProvider>
+				<Outlet />
+			</ThemeProvider>
+		</RootDocument>
+	);
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="en">
+		<html lang="en" className="bg-bg-page text-text">
 			<head>
 				<HeadContent />
 			</head>
@@ -107,5 +122,22 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<Scripts />
 			</body>
 		</html>
+	);
+}
+
+const themeScript = `(function() {
+  try {
+    const raw = localStorage.getItem(${JSON.stringify(theme.localStorageKey)});
+    const savedTheme =  raw ? JSON.parse(raw) : ${JSON.stringify(theme.initialValue)};
+		document.documentElement.setAttribute(${JSON.stringify(theme.htmlAttribute)}, savedTheme);
+  } catch (e) {}
+})();`;
+
+function ThemeProvider({ children }: { children: React.ReactNode }) {
+	return (
+		<>
+			<ScriptOnce>{themeScript}</ScriptOnce>
+			{children}
+		</>
 	);
 }
