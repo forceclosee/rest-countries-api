@@ -1,6 +1,7 @@
+import { createFileRoute, Outlet } from "@tanstack/react-router";
+
 import Header from "#/components/layouts/header";
-import { Outlet } from "@tanstack/react-router";
-import { createFileRoute } from "@tanstack/react-router";
+import Footer from "#/components/layouts/footer";
 
 export const Route = createFileRoute("/_layout")({
 	component: RouteComponent,
@@ -10,12 +11,10 @@ function RouteComponent() {
 	return (
 		<div className="grid grid-rows-[auto_1fr_auto] min-block-svh">
 			<Header />
-			<main className="p-fluid-450">
-				<div className="mx-auto inline-full max-inline-7xl">
-					<Outlet />
-				</div>
+			<main className="px-fluid-450 py-12">
+				<Outlet />
 			</main>
-			<footer>footer</footer>
+			<Footer />
 		</div>
 	);
 }
