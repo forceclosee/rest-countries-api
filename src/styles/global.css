@@ -20,6 +20,11 @@
 	--color-bg-page: light-dark(oklch(0.9924 0 0), oklch(0.2882 0.0252 243.46));
 	--color-bg-element: light-dark(oklch(1 0 0), oklch(0.3362 0.0283 246.95));
 
+	--color-bg-selected: light-dark(
+		var(--color-amber-300),
+		var(--color-amber-900)
+	);
+
 	--color-text: light-dark(oklch(0.1942 0.0076 229.32), oklch(1 0 0));
 	--color-text-inverse: light-dark(oklch(1 0 0), oklch(0.1942 0.0076 229.32));
 

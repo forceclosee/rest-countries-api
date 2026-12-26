@@ -8,6 +8,7 @@ import { countriesQueryOptions } from "#/query-options/countries-query-options";
 
 import PageNavigation from "#/components/homepage/page-navigation";
 import { CountryCard } from "#/components/ui/card";
+import RegionDropdown from "#/components/homepage/region-dropdown";
 
 export const Route = createFileRoute("/_layout/")({
 	validateSearch: searchSchema,
@@ -28,8 +29,6 @@ function Home() {
 		region,
 	});
 
-	// dalam useeffect if nilai page dalam search params diatas maxPage ubah menjadi max page atau 1 Math.max(1, maxPage), if region selain dalam enum hapus search param
-
 	const navigate = useNavigate();
 
 	useEffect(() => {
@@ -46,7 +45,12 @@ function Home() {
 	}, [page, maxPage, navigate]);
 
 	return (
-		<div className="mx-auto inline-full max-inline-(--max-width)">
+		<div className="mx-auto grid gap-12 inline-full max-inline-(--max-width)">
+			<div className="flex flex-wrap items-center justify-between *:shrink-0">
+				<p>search aaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+				<RegionDropdown />
+			</div>
+
 			{safeCountries.length === 0 && <p>No countries</p>}
 
 			{safeCountries.length > 0 && (
@@ -64,7 +68,7 @@ function Home() {
 				</div>
 			)}
 
-			<PageNavigation className="mbs-12" />
+			<PageNavigation />
 		</div>
 	);
 }
