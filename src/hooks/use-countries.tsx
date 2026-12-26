@@ -1,16 +1,14 @@
-import type { Region, SearchSchema } from "#/lib/schema/search-schema";
-import { getCountries } from "#/utils/countries.functions";
-import { normalizeText } from "#/utils/normalize-text";
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
+import { useSuspenseQuery } from "@tanstack/react-query";
+
+import type { Region, SearchSchema } from "#/lib/schema/search-schema";
+import { normalizeText } from "#/utils/normalize-text";
+import { countriesQueryOptions } from "#/query-options/countries-query-options";
 
 const PAGE_SIZE = 24;
 
 export function useCountries({ page, q, region }: SearchSchema) {
-	const { data } = useSuspenseQuery({
-		queryKey: ["countries"],
-		queryFn: () => getCountries(),
-	});
+	const { data } = useSuspenseQuery(countriesQueryOptions());
 
 	const countryNameByCode = useMemo(() => {
 		return new Map(data.map((country) => [country.alpha3Code, country.name]));

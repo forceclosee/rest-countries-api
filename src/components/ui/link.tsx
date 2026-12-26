@@ -4,7 +4,7 @@ import { createLink, type LinkComponent } from "@tanstack/react-router";
 import { cn } from "#/utils/class-helper";
 
 interface Props extends ComponentPropsWithRef<"a"> {
-	variant?: "plain" | "primary" | "secondary";
+	variant?: "plain" | "primary" | "page-nav";
 }
 
 const BaseLink = ({
@@ -18,14 +18,14 @@ const BaseLink = ({
 		<a
 			ref={ref}
 			className={cn(
-				"text-text trim-text flex cursor-pointer items-center justify-center font-medium transition-all duration-200 max-block-max *:shrink-0 active:scale-95",
+				"flex cursor-pointer items-center justify-center font-medium text-text transition-all duration-200 max-block-max trim-text *:shrink-0 active:scale-95",
 				{
-					"bg-bg-primary squircle hover:bg-bg-primary-hover focus-visible:bg-bg-primary-hover rounded-xl px-4 scheme-dark min-block-10.75":
+					"rounded-lg bg-bg-element px-4 shadow-md shadow-shadow max-block-max min-block-10.75 squircle":
 						variant === "primary",
 				},
 				{
-					"bg-bg-secondary squircle hover:bg-bg-secondary-hover focus-visible:bg-bg-secondary-hover rounded-xl px-4 min-block-10.75":
-						variant === "secondary",
+					"gap-2 rounded-xl bg-bg-element py-1 shadow-md shadow-shadow squircle aria-disabled:cursor-not-allowed aria-disabled:opacity-70":
+						variant === "page-nav",
 				},
 				className,
 			)}
