@@ -3,11 +3,18 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 
 import type { Region, SearchSchema } from "#/lib/schema/search-schema";
 import { normalizeText } from "#/utils/normalize-text";
+import { slugify } from "#/utils/slugify";
 import { countriesQueryOptions } from "#/query-options/countries-query-options";
 
 const PAGE_SIZE = 24;
 
-export function useCountries({ page, q, region }: SearchSchema) {
+interface Params extends Omit<SearchSchema, "page"> {
+	page?: number;
+}
+
+export function useCountries({ page, q, region }: Params) {
+	const pageNumber = page ? page : 1;
+
 	const { data } = useSuspenseQuery(countriesQueryOptions());
 
 	const countryNameByCode = useMemo(() => {
@@ -17,7 +24,7 @@ export function useCountries({ page, q, region }: SearchSchema) {
 	const countries = useMemo(() => {
 		return data.map((country) => ({
 			searchKey: normalizeText(country.name),
-			regionKey: country.region.toLowerCase(),
+			regionKey: slugify(country.region),
 			name: country.name,
 			nativeName: country.nativeName,
 			code: country.alpha3Code.toLowerCase(),
@@ -51,27 +58,27 @@ export function useCountries({ page, q, region }: SearchSchema) {
 		[countries],
 	);
 
-	const minIndex = page * PAGE_SIZE - PAGE_SIZE;
-	const maxIndex = page * PAGE_SIZE;
+	const minIndex = pageNumber * PAGE_SIZE - PAGE_SIZE;
+	const maxIndex = pageNumber * PAGE_SIZE;
 
 	const filteredCountries = useMemo(() => {
 		const normalizedSearch = q ? normalizeText(q.trim()) : undefined;
-		const normalizedRegion = region ? normalizeText(region) : undefined;
+		const slugifiedRegion = region ? slugify(region) : undefined;
 
 		// filtered by region and search
-		if (normalizedSearch && normalizedRegion) {
+		if (normalizedSearch && slugifiedRegion) {
 			return countries.filter((country) => {
 				const searched = country.searchKey.includes(normalizedSearch);
-				const matchRegion = country.regionKey === normalizedRegion;
+				const matchRegion = country.regionKey === slugifiedRegion;
 
 				return searched && matchRegion;
 			});
 		}
 
 		// filtered by region
-		if (normalizedRegion) {
+		if (slugifiedRegion) {
 			return countries.filter(
-				(country) => country.regionKey === normalizedRegion,
+				(country) => country.regionKey === slugifiedRegion,
 			);
 		}
 
@@ -96,9 +103,5 @@ export function useCountries({ page, q, region }: SearchSchema) {
 		[filteredCountries],
 	);
 
-	return {
-		safeCountries,
-		maxPage,
-		regionList,
-	};
+	return { countries, safeCountries, maxPage, regionList };
 }

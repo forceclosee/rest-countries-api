@@ -8,7 +8,7 @@ interface Props extends Omit<BaseButton.Props, "className"> {
 
 export function Button({
 	className,
-	variant,
+	variant = "primary",
 	type = "button",
 	...props
 }: Props) {

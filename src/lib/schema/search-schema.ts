@@ -2,7 +2,7 @@ import z from "zod";
 
 export const searchSchema = z.object({
 	page: z.number().int().min(1).catch(1),
-	q: z.string().optional(),
+	q: z.string().optional().catch(undefined),
 	region: z
 		.enum([
 			"asia",
@@ -12,9 +12,10 @@ export const searchSchema = z.object({
 			"oceania",
 			"polar",
 			"antarctic",
-			"antarctic ocean",
+			"antarctic-ocean",
 		])
-		.optional(),
+		.optional()
+		.catch(undefined),
 });
 
 export type SearchSchema = z.infer<typeof searchSchema>;
