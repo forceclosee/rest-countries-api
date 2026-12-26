@@ -9,6 +9,7 @@ import { countriesQueryOptions } from "#/query-options/countries-query-options";
 import PageNavigation from "#/components/homepage/page-navigation";
 import { CountryCard } from "#/components/ui/card";
 import RegionDropdown from "#/components/homepage/region-dropdown";
+import Search from "#/components/homepage/search";
 
 export const Route = createFileRoute("/_layout/")({
 	validateSearch: searchSchema,
@@ -45,19 +46,25 @@ function Home() {
 	}, [page, maxPage, navigate]);
 
 	return (
-		<div className="mx-auto grid gap-12 inline-full max-inline-(--max-width)">
-			<div className="flex flex-wrap items-center justify-between *:shrink-0">
-				<p>search aaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+		<div className="mx-auto grid grid-rows-[auto_1fr_auto] gap-12 inline-full max-inline-(--max-width) min-block-full">
+			<div className="flex flex-wrap items-center justify-between gap-10 *:shrink-0">
+				<Search />
 				<RegionDropdown />
 			</div>
 
-			{safeCountries.length === 0 && <p>No countries</p>}
+			{safeCountries.length === 0 && q === undefined && (
+				<p className="text-text-muted">No countries</p>
+			)}
+
+			{safeCountries.length === 0 && q !== undefined && (
+				<p className="text-text-muted">No countries match your search</p>
+			)}
 
 			{safeCountries.length > 0 && (
-				<div className="flex flex-wrap justify-center gap-x-(--card-col-gap) gap-y-(--card-row-gap)">
+				<div className="flex flex-wrap justify-center gap-x-(--card-col-gap) gap-y-(--card-row-gap) max-block-max">
 					{safeCountries.map((country) => (
 						<CountryCard
-							key={country.code}
+							key={country.name}
 							flag={country.flag}
 							name={country.name}
 							population={country.population}

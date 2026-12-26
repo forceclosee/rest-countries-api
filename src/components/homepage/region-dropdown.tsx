@@ -30,7 +30,7 @@ export default function RegionDropdown() {
 
 	return (
 		<Dropdown.Root>
-			<Dropdown.Trigger className="gap-11 ps-6 pe-3.75 text-sm font-normal min-block-14">
+			<Dropdown.Trigger className="gap-11 ps-6 pe-3.75 text-sm font-normal min-block-[clamp(3rem,2.7110rem+1.2326vw,3.5rem)]">
 				<span>Filter by Region</span>
 				<ChevronDown className="block-[1.3em] inline-auto" />
 			</Dropdown.Trigger>

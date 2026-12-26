@@ -26,6 +26,7 @@
 	);
 
 	--color-text: light-dark(oklch(0.1942 0.0076 229.32), oklch(1 0 0));
+	--color-text-muted: light-dark(oklch(0.4 0.0076 229.32), oklch(0.85 0 0));
 	--color-text-inverse: light-dark(oklch(1 0 0), oklch(0.1942 0.0076 229.32));
 
 	--color-text-error: light-dark(var(--color-red-900), var(--color-red-400));

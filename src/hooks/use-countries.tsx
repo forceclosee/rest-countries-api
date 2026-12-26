@@ -8,42 +8,20 @@ import { countriesQueryOptions } from "#/query-options/countries-query-options";
 
 const PAGE_SIZE = 24;
 
-interface Params extends Omit<SearchSchema, "page"> {
-	page?: number;
-}
-
-export function useCountries({ page, q, region }: Params) {
-	const pageNumber = page ? page : 1;
-
+export function useCountries({ page, q, region }: SearchSchema) {
 	const { data } = useSuspenseQuery(countriesQueryOptions());
-
-	const countryNameByCode = useMemo(() => {
-		return new Map(data.map((country) => [country.alpha3Code, country.name]));
-	}, [data]);
 
 	const countries = useMemo(() => {
 		return data.map((country) => ({
 			searchKey: normalizeText(country.name),
 			regionKey: slugify(country.region),
 			name: country.name,
-			nativeName: country.nativeName,
-			code: country.alpha3Code.toLowerCase(),
 			flag: country.flag,
 			population: country.population,
 			region: country.region,
-			subRegion: country.subregion,
 			capital: country.capital,
-			topLevelDomain: country.topLevelDomain,
-			currencies: country.currencies
-				? country.currencies.map((currency) => currency.name)
-				: undefined,
-			languages: country.languages.map((language) => language.name),
-			borderCountries: (country.borders ?? []).flatMap((code) => {
-				const name = countryNameByCode.get(code);
-				return name ? [{ code: code.toLowerCase(), name }] : [];
-			}),
 		}));
-	}, [data, countryNameByCode]);
+	}, [data]);
 
 	const regionList = useMemo(
 		() =>
@@ -58,8 +36,8 @@ export function useCountries({ page, q, region }: Params) {
 		[countries],
 	);
 
-	const minIndex = pageNumber * PAGE_SIZE - PAGE_SIZE;
-	const maxIndex = pageNumber * PAGE_SIZE;
+	const minIndex = page * PAGE_SIZE - PAGE_SIZE;
+	const maxIndex = page * PAGE_SIZE;
 
 	const filteredCountries = useMemo(() => {
 		const normalizedSearch = q ? normalizeText(q.trim()) : undefined;

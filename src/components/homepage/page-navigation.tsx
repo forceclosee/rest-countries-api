@@ -20,7 +20,11 @@ export default function PageNavigation({ className }: Props) {
 	});
 
 	return (
-		<div className={cn("flex items-center justify-end gap-6", className)}>
+		<div
+			className={cn(
+				"flex flex-wrap items-center justify-end gap-6",
+				className,
+			)}>
 			<div>
 				page {page} of {maxPage}
 			</div>

@@ -26,18 +26,18 @@ export function CountryCard({
 
 				<span className="mbs-3.5 leading-6">
 					<span className="font-medium">Population:</span>{" "}
-					<span className="text-text/70">{population}</span>
+					<span className="text-text-muted">{population}</span>
 				</span>
 
 				<span className="leading-6">
 					<span className="font-medium">Region:</span>{" "}
-					<span className="text-text/70">{region}</span>
+					<span className="text-text-muted">{region}</span>
 				</span>
 
 				{capital !== undefined && (
 					<span className="leading-6">
 						<span className="font-medium">Capital:</span>{" "}
-						<span className="text-text/70">{capital}</span>
+						<span className="text-text-muted">{capital}</span>
 					</span>
 				)}
 			</div>
