@@ -38,6 +38,9 @@
 					"fix": "safe"
 				},
 				"useTailwindStaticClassStrings": "on"
+			},
+			"performance": {
+				"noJsxPropsBind": "off"
 			}
 		}
 	},
