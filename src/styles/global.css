@@ -61,6 +61,12 @@
 
 @layer base {
 	/* 	RESET */
+
+	/* improve focus styles */
+	* {
+		outline-offset: 3px;
+	}
+
 	html {
 		/* Reserve scrollbar area */
 		scrollbar-gutter: stable;
@@ -114,7 +120,7 @@
 	:focus-visible {
 		outline-offset: 3px;
 		outline-style: solid;
-		outline-width: 3px;
+		outline-width: 2px;
 		outline-color: var(--color-text);
 	}
 }

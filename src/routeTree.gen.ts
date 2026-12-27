@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LayoutRouteRouteImport } from './routes/_layout/route'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
+import { Route as LayoutDetailRouteRouteImport } from './routes/_layout/detail/route'
+import { Route as LayoutDetailIndexRouteImport } from './routes/_layout/detail/index'
+import { Route as LayoutDetailCountryCodeRouteImport } from './routes/_layout/detail/$countryCode'
 
 const LayoutRouteRoute = LayoutRouteRouteImport.update({
   id: '/_layout',
@@ -21,24 +24,53 @@ const LayoutIndexRoute = LayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LayoutRouteRoute,
 } as any)
+const LayoutDetailRouteRoute = LayoutDetailRouteRouteImport.update({
+  id: '/detail',
+  path: '/detail',
+  getParentRoute: () => LayoutRouteRoute,
+} as any)
+const LayoutDetailIndexRoute = LayoutDetailIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LayoutDetailRouteRoute,
+} as any)
+const LayoutDetailCountryCodeRoute = LayoutDetailCountryCodeRouteImport.update({
+  id: '/$countryCode',
+  path: '/$countryCode',
+  getParentRoute: () => LayoutDetailRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof LayoutIndexRoute
+  '/detail': typeof LayoutDetailRouteRouteWithChildren
+  '/detail/$countryCode': typeof LayoutDetailCountryCodeRoute
+  '/detail/': typeof LayoutDetailIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof LayoutIndexRoute
+  '/detail/$countryCode': typeof LayoutDetailCountryCodeRoute
+  '/detail': typeof LayoutDetailIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_layout': typeof LayoutRouteRouteWithChildren
+  '/_layout/detail': typeof LayoutDetailRouteRouteWithChildren
   '/_layout/': typeof LayoutIndexRoute
+  '/_layout/detail/$countryCode': typeof LayoutDetailCountryCodeRoute
+  '/_layout/detail/': typeof LayoutDetailIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/detail' | '/detail/$countryCode' | '/detail/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/_layout' | '/_layout/'
+  to: '/' | '/detail/$countryCode' | '/detail'
+  id:
+    | '__root__'
+    | '/_layout'
+    | '/_layout/detail'
+    | '/_layout/'
+    | '/_layout/detail/$countryCode'
+    | '/_layout/detail/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -61,14 +93,50 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndexRouteImport
       parentRoute: typeof LayoutRouteRoute
     }
+    '/_layout/detail': {
+      id: '/_layout/detail'
+      path: '/detail'
+      fullPath: '/detail'
+      preLoaderRoute: typeof LayoutDetailRouteRouteImport
+      parentRoute: typeof LayoutRouteRoute
+    }
+    '/_layout/detail/': {
+      id: '/_layout/detail/'
+      path: '/'
+      fullPath: '/detail/'
+      preLoaderRoute: typeof LayoutDetailIndexRouteImport
+      parentRoute: typeof LayoutDetailRouteRoute
+    }
+    '/_layout/detail/$countryCode': {
+      id: '/_layout/detail/$countryCode'
+      path: '/$countryCode'
+      fullPath: '/detail/$countryCode'
+      preLoaderRoute: typeof LayoutDetailCountryCodeRouteImport
+      parentRoute: typeof LayoutDetailRouteRoute
+    }
   }
 }
 
+interface LayoutDetailRouteRouteChildren {
+  LayoutDetailCountryCodeRoute: typeof LayoutDetailCountryCodeRoute
+  LayoutDetailIndexRoute: typeof LayoutDetailIndexRoute
+}
+
+const LayoutDetailRouteRouteChildren: LayoutDetailRouteRouteChildren = {
+  LayoutDetailCountryCodeRoute: LayoutDetailCountryCodeRoute,
+  LayoutDetailIndexRoute: LayoutDetailIndexRoute,
+}
+
+const LayoutDetailRouteRouteWithChildren =
+  LayoutDetailRouteRoute._addFileChildren(LayoutDetailRouteRouteChildren)
+
 interface LayoutRouteRouteChildren {
+  LayoutDetailRouteRoute: typeof LayoutDetailRouteRouteWithChildren
   LayoutIndexRoute: typeof LayoutIndexRoute
 }
 
 const LayoutRouteRouteChildren: LayoutRouteRouteChildren = {
+  LayoutDetailRouteRoute: LayoutDetailRouteRouteWithChildren,
   LayoutIndexRoute: LayoutIndexRoute,
 }
 

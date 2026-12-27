@@ -16,8 +16,9 @@ export function useCountries({ page, q, region }: SearchSchema) {
 			searchKey: normalizeText(country.name),
 			regionKey: slugify(country.region),
 			name: country.name,
+			code: country.alpha3Code.toLowerCase(),
 			flag: country.flag,
-			population: country.population,
+			population: country.population.toLocaleString(),
 			region: country.region,
 			capital: country.capital,
 		}));
@@ -81,5 +82,5 @@ export function useCountries({ page, q, region }: SearchSchema) {
 		[filteredCountries],
 	);
 
-	return { countries, safeCountries, maxPage, regionList };
+	return { safeCountries, maxPage, regionList };
 }

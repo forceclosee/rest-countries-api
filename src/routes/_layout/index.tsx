@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { noop } from "@tanstack/react-query";
 
 import { searchSchema } from "#/lib/schema/search-schema";
 import { useCountries } from "#/hooks/use-countries";
@@ -15,7 +14,7 @@ export const Route = createFileRoute("/_layout/")({
 	validateSearch: searchSchema,
 
 	loader: async ({ context: { queryClient } }) => {
-		void queryClient.query(countriesQueryOptions()).catch(noop);
+		await queryClient.query(countriesQueryOptions());
 	},
 
 	component: Home,
@@ -67,6 +66,7 @@ function Home() {
 							key={country.name}
 							flag={country.flag}
 							name={country.name}
+							code={country.code}
 							population={country.population}
 							region={country.region}
 							capital={country.capital}
