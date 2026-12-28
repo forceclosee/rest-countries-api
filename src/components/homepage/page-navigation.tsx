@@ -37,10 +37,10 @@ export default function PageNavigation({ className }: Props) {
 						...prev,
 						page: page - 1,
 					})}
-					className="ps-1 pe-3"
+					className="ps-2 pe-4"
 					disabled={page <= 1}>
 					<ChevronLeft strokeWidth={3} className="block-[1.3em] inline-auto" />
-					<span>Previous page</span>
+					<span>Previous Page</span>
 				</Link>
 
 				<Link
@@ -50,7 +50,7 @@ export default function PageNavigation({ className }: Props) {
 						...prev,
 						page: page + 1,
 					})}
-					className="ps-3 pe-1"
+					className="ps-4 pe-2"
 					disabled={page >= maxPage}>
 					<span>Next Page</span>
 					<ChevronRight strokeWidth={3} className="block-[1.3em] inline-auto" />
