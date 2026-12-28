@@ -15,27 +15,12 @@ export default function Search() {
 	const navigate = useNavigate();
 
 	const handleSearch = (value: string) => {
-		// remove search params if input is empty
-		if (value.length === 0) {
-			navigate({
-				to: "/",
-				search: (prev) => ({
-					...prev,
-					page: 1,
-					q: undefined,
-				}),
-				replace: true,
-			});
-			return;
-		}
-
-		// update search params with input value
 		navigate({
 			to: "/",
 			search: (prev) => ({
 				...prev,
 				page: 1,
-				q: value,
+				q: value.length > 0 ? value : undefined,
 			}),
 			replace: true,
 		});
@@ -68,7 +53,7 @@ export default function Search() {
 				value={q ? q : ""}
 				onChange={(e) => handleSearch(e.target.value)}
 				onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
-				className="rounded-lg bg-bg-element ps-19 pe-13 shadow-sm shadow-shadow outline-transparent inline-full min-block-[clamp(3rem,2.7110rem+1.2326vw,3.5rem)] squircle"
+				className="rounded-lg bg-bg-element ps-19 pe-13 shadow-sm shadow-shadow outline-offset-0 inline-full min-block-[clamp(3rem,2.7110rem+1.2326vw,3.5rem)] squircle"
 				style={{
 					anchorName: inputAnchor,
 				}}

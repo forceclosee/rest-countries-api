@@ -5,7 +5,7 @@ export default function Footer() {
 				<p className="text-center text-2xs font-medium">
 					Challenge by{" "}
 					<a
-						className="pbe-px text-footer-link hover-underline"
+						className="pbe-px text-amber hover-underline"
 						href="https://www.frontendmentor.io?ref=challenge"
 						target="_blank"
 						rel="noopener noreferrer">
@@ -13,7 +13,7 @@ export default function Footer() {
 					</a>
 					. Coded by{" "}
 					<a
-						className="pbe-px text-footer-link hover-underline"
+						className="pbe-px text-amber hover-underline"
 						href="https://github.com/forceclosee"
 						target="_blank"
 						rel="noopener noreferrer">

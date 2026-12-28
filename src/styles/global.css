@@ -33,10 +33,7 @@
 
 	--color-shadow: oklch(0.14 0.0076 229.32 / 0.2);
 
-	--color-footer-link: light-dark(
-		var(--color-amber-900),
-		var(--color-amber-300)
-	);
+	--color-amber: light-dark(var(--color-amber-900), var(--color-amber-300));
 
 	/* sizing */
 	--max-width: 80rem;
@@ -61,11 +58,6 @@
 
 @layer base {
 	/* 	RESET */
-
-	/* improve focus styles */
-	* {
-		outline-offset: 3px;
-	}
 
 	html {
 		/* Reserve scrollbar area */
@@ -117,11 +109,14 @@
 	}
 
 	/* improve focus styles */
-	:focus-visible {
+	* {
 		outline-offset: 3px;
-		outline-style: solid;
-		outline-width: 2px;
-		outline-color: var(--color-text);
+
+		&:focus-visible {
+			outline-style: solid;
+			outline-width: 2px;
+			outline-color: var(--color-amber);
+		}
 	}
 }
 
