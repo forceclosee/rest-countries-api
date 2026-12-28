@@ -71,18 +71,23 @@ const Content = ({
 	);
 };
 
-interface RadioGroupProps
-	extends Omit<BaseMenu.RadioGroup.Props, "className">,
-		ClassNameProps {}
+interface RadioGroupProps<T extends string>
+	extends Omit<BaseMenu.RadioGroup.Props, "className" | "value">,
+		ClassNameProps {
+	value: T;
+}
 
-const RadioGroup = ({ className, ...props }: RadioGroupProps) => {
+function RadioGroup<T extends string>({
+	className,
+	...props
+}: RadioGroupProps<T>) {
 	return (
 		<BaseMenu.RadioGroup
 			{...props}
 			className={cn("grid gap-0.75", className)}
 		/>
 	);
-};
+}
 
 interface RadioItemProps<T extends string>
 	extends Omit<BaseMenu.RadioItem.Props, "className" | "value">,

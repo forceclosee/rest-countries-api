@@ -39,8 +39,8 @@ export default function RegionDropdown() {
 			</Dropdown.Trigger>
 
 			<Dropdown.Content>
-				<Dropdown.RadioGroup
-					value={region}
+				<Dropdown.RadioGroup<DropdownValue>
+					value={region === undefined ? "all-region" : region}
 					onValueChange={(value) => handleRegionFilter(value)}>
 					<Dropdown.RadioItem<DropdownValue> value={"all-region"}>
 						All Region
