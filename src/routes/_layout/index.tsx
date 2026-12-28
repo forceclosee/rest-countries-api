@@ -51,6 +51,8 @@ function Home() {
 				<RegionDropdown />
 			</div>
 
+			<h1 className="sr-only">Countries List</h1>
+
 			{safeCountries.length === 0 && q === undefined && (
 				<p className="text-text-muted">No countries</p>
 			)}

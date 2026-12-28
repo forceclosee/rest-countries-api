@@ -26,13 +26,23 @@ export const Route = createFileRoute("/_layout/detail/$countryCode")({
 	},
 
 	head: ({ loaderData: countryName }) => ({
-		meta: [{ title: `${countryName ?? "Country not found"} | ${site.title}` }],
+		meta: [
+			{ title: `${countryName ?? "Country not found"} | ${site.title}` },
+			{
+				property: "og:title",
+				content: `${countryName ?? "Country not found"} | ${site.title}`,
+			},
+		],
 	}),
 
 	notFoundComponent: () => {
 		return (
-			<div className="mx-auto inline-full max-inline-(--max-width)">
-				<p>We can't find the details of the country You are looking for.</p>
+			<div className="text-center">
+				<h1 className="text-2xl font-medium">Country Not Found</h1>
+
+				<p className="mbs-8">
+					We can't find the details of the country You are looking for.
+				</p>
 			</div>
 		);
 	},
