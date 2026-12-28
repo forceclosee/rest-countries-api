@@ -22,31 +22,26 @@ export default function ThemeToggle() {
 		document.documentElement.setAttribute(htmlAttribute, theme);
 	}, [theme]);
 
-	const buttonContent = () => {
-		switch (theme) {
-			case "light":
-				return (
-					<>
-						<Sun className="block-[1.3em] inline-auto" />
-						<span>Light Mode</span>
-					</>
-				);
-
-			case "dark":
-				return (
-					<>
-						<Moon className="block-[1.3em] inline-auto" />
-						<span className="text-[clamp(0.875rem,0.8027rem+0.3081vw,1rem)]">
-							Dark Mode
-						</span>
-					</>
-				);
-		}
+	const buttonContent = {
+		light: (
+			<>
+				<Sun className="block-[1.3em] inline-auto" />
+				<span>Light Mode</span>
+			</>
+		),
+		dark: (
+			<>
+				<Moon className="block-[1.3em] inline-auto" />
+				<span className="text-[clamp(0.875rem,0.8027rem+0.3081vw,1rem)]">
+					Dark Mode
+				</span>
+			</>
+		),
 	};
 
 	return (
 		<Button variant="plain" className="gap-2" onClick={handleTheme}>
-			{buttonContent()}
+			{buttonContent[theme]}
 		</Button>
 	);
 }
