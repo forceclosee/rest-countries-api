@@ -25,7 +25,7 @@ export default function PageNavigation({ className }: Props) {
 				"flex flex-wrap items-center justify-end gap-6",
 				className,
 			)}>
-			<div>
+			<div aria-live="polite">
 				page {page} of {maxPage}
 			</div>
 
