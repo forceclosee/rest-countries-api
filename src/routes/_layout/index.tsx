@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 import { searchSchema } from "#/lib/schema/search-schema";
 import { createListSearchState } from "#/lib/list-search-state";
@@ -10,12 +9,37 @@ import PageNavigation from "#/components/homepage/page-navigation";
 import { CountryCard } from "#/components/ui/card";
 import RegionDropdown from "#/components/homepage/region-dropdown";
 import Search from "#/components/homepage/search";
+import {
+	getCleanCountries,
+	getFilteredCountries,
+	PAGE_SIZE,
+} from "#/utils/countries";
 
 export const Route = createFileRoute("/_layout/")({
 	validateSearch: searchSchema,
 
-	loader: async ({ context: { queryClient } }) => {
-		await queryClient.query(countriesQueryOptions());
+	beforeLoad: ({ search }) => {
+		return search;
+	},
+
+	loader: async ({ context: { queryClient, page, q, region } }) => {
+		const rawCountries = await queryClient.query(countriesQueryOptions());
+
+		const countries = getCleanCountries(rawCountries);
+
+		const filteredCountries = getFilteredCountries({ countries, q, region });
+
+		const maxPage = () => {
+			return Math.max(1, Math.ceil(filteredCountries.length / PAGE_SIZE));
+		};
+
+		// handle page search param exceed max available page
+		if (page > maxPage()) {
+			throw redirect({
+				to: "/",
+				search: { page: maxPage() },
+			});
+		}
 	},
 
 	component: Home,
@@ -24,26 +48,11 @@ export const Route = createFileRoute("/_layout/")({
 function Home() {
 	const { page, q, region } = Route.useSearch();
 
-	const { safeCountries, maxPage } = useCountries({
+	const { safeCountries } = useCountries({
 		page,
 		q,
 		region,
 	});
-
-	const navigate = useNavigate();
-
-	useEffect(() => {
-		// handle page search param exceed max available page
-		if (page > maxPage) {
-			navigate({
-				to: "/",
-				search: (prev) => ({
-					...prev,
-					page: maxPage,
-				}),
-			});
-		}
-	}, [page, maxPage, navigate]);
 
 	return (
 		<div className="mx-auto grid grid-rows-[auto_1fr_auto] gap-12 inline-full max-inline-(--max-width) min-block-full">
