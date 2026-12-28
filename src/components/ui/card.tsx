@@ -1,3 +1,4 @@
+import type { ListSearchState } from "#/lib/list-search-state";
 import { cn } from "#/utils/class-helper";
 import { Link } from "#/components/ui/link";
 
@@ -8,6 +9,7 @@ interface CountryCardProps {
 	population: string;
 	region: string;
 	capital: string | undefined;
+	state: ListSearchState;
 }
 
 export function CountryCard({
@@ -17,12 +19,14 @@ export function CountryCard({
 	population,
 	region,
 	capital,
+	state,
 }: CountryCardProps) {
 	return (
 		<Link
 			variant="country-card"
 			to="/detail/$countryCode"
 			params={{ countryCode: code }}
+			state={state}
 			className="origin-bottom shadow-xs shadow-shadow transition-[scale] hover:scale-102">
 			<img
 				src={flag}
@@ -160,6 +164,14 @@ export function DetailCountryCard({
 											key={border.code}
 											to="/detail/$countryCode"
 											params={{ countryCode: border.code }}
+											state={(prev) =>
+												prev.listSearch
+													? {
+															...prev,
+															detailDepth: (prev.detailDepth ?? 1) + 1,
+														}
+													: prev
+											}
 											className="origin-bottom rounded-sm bg-bg-element px-5 py-1.5 text-xs font-light text-text-muted shadow-sm shadow-shadow squircle hover:scale-105">
 											{border.name}
 										</Link>

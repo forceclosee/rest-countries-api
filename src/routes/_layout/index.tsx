@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
 import { searchSchema } from "#/lib/schema/search-schema";
+import { createListSearchState } from "#/lib/list-search-state";
 import { useCountries } from "#/hooks/use-countries";
 import { countriesQueryOptions } from "#/query-options/countries-query-options";
 
@@ -72,6 +73,7 @@ function Home() {
 							population={country.population}
 							region={country.region}
 							capital={country.capital}
+							state={createListSearchState({ page, q, region })}
 						/>
 					))}
 				</div>

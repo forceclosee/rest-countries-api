@@ -62,11 +62,39 @@ test.describe("country detail", () => {
 			page.locator("main").getByText("Native Name: France"),
 		).toBeVisible();
 
-		await page.getByRole("link", { name: "Back", exact: true }).click();
+		await page.getByRole("link", { name: "Back" }).click();
 
 		await expectSearchParams(page, { page: "1" });
 		await expect(countryCards(page)).toHaveCount(24);
 		await expect(page.getByText("page 1 of 11")).toBeVisible();
+	});
+
+	test("returns to the last list state after viewing a country or its border", async ({
+		page,
+	}) => {
+		await gotoHydrated(page, "/?page=2&region=europe");
+		await expect(page.getByText("page 2 of 3")).toBeVisible();
+
+		const spain = countryCard(page, "Spain");
+		await spain.scrollIntoViewIfNeeded();
+		const scrollY = await page.evaluate(() => window.scrollY);
+		expect(scrollY).toBeGreaterThan(0);
+
+		await spain.click();
+		await expect(page).toHaveURL(/\/detail\/esp$/);
+
+		await page
+			.locator("main")
+			.getByRole("link", { name: "France", exact: true })
+			.click();
+		await expect(page).toHaveURL(/\/detail\/fra$/);
+
+		await page.getByRole("link", { name: "Back" }).click();
+
+		await expectSearchParams(page, { page: "2", region: "europe" });
+		await expect(page.getByText("page 2 of 3")).toBeVisible();
+		await expect(countryCards(page)).toHaveCount(24);
+		await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(scrollY);
 	});
 
 	test("looks up country codes case-insensitively", async ({ page }) => {
@@ -114,9 +142,7 @@ test.describe("country detail", () => {
 				"We can't find the details of the country You are looking for.",
 			),
 		).toBeVisible();
-		await expect(
-			page.getByRole("link", { name: "Back", exact: true }),
-		).toBeVisible();
+		await expect(page.getByRole("link", { name: "Back" })).toBeVisible();
 	});
 
 	test("redirects /detail to the home page", async ({ page }) => {
