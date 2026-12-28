@@ -40,7 +40,7 @@ export default function ThemeToggle() {
 	};
 
 	return (
-		<Button variant="plain" className="gap-2" onClick={handleTheme}>
+		<Button variant="plain" className="gap-2 p-4" onClick={handleTheme}>
 			{buttonContent[theme]}
 		</Button>
 	);
