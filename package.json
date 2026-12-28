@@ -2,6 +2,7 @@
 	"name": "rest-countries-api",
 	"private": true,
 	"type": "module",
+	"packageManager": "pnpm@12.5.1",
 	"imports": {
 		"#/*": "./src/*"
 	},
