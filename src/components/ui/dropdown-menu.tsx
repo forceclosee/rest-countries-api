@@ -84,17 +84,23 @@ const RadioGroup = ({ className, ...props }: RadioGroupProps) => {
 	);
 };
 
-interface RadioItemProps
-	extends Omit<BaseMenu.RadioItem.Props, "className">,
-		ClassNameProps {}
+interface RadioItemProps<T extends string | undefined>
+	extends Omit<BaseMenu.RadioItem.Props, "className" | "value">,
+		ClassNameProps {
+	value: T;
+}
 
-const RadioItem = ({ children, className, ...props }: RadioItemProps) => {
+function RadioItem<T extends string | undefined>({
+	children,
+	className,
+	...props
+}: RadioItemProps<T>) {
 	return (
 		<BaseMenu.RadioItem
 			closeOnClick
 			{...props}
 			className={cn(
-				"flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-transparent px-4 text-sm leading-8 transition-all duration-200 squircle trim-text *:shrink-0 hover:border-text/10 data-checked:border-text/10",
+				"flex cursor-pointer items-center justify-between gap-2 rounded-lg px-4 text-sm leading-8 transition-all duration-200 squircle trim-text *:shrink-0 hover:text-amber data-checked:text-amber",
 				className,
 			)}>
 			{children}
@@ -104,6 +110,6 @@ const RadioItem = ({ children, className, ...props }: RadioItemProps) => {
 			</BaseMenu.RadioItemIndicator>
 		</BaseMenu.RadioItem>
 	);
-};
+}
 
 export const Dropdown = { Root, Trigger, Content, RadioGroup, RadioItem };

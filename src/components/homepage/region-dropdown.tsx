@@ -1,12 +1,14 @@
 import { ChevronDown } from "lucide-react";
 import { getRouteApi, useNavigate } from "@tanstack/react-router";
 
-import type { SearchSchema } from "#/lib/schema/search-schema";
+import type { Region, SearchSchema } from "#/lib/schema/search-schema";
 import { useCountries } from "#/hooks/use-countries";
 
 import { Dropdown } from "#/components/ui/dropdown-menu";
 
 export default function RegionDropdown() {
+	type DropdownValue = Region | undefined;
+
 	const { page, q, region } = getRouteApi("/_layout/").useSearch();
 
 	const navigate = useNavigate();
@@ -39,10 +41,14 @@ export default function RegionDropdown() {
 				<Dropdown.RadioGroup
 					value={region}
 					onValueChange={(value) => handleRegionFilter(value)}>
-					<Dropdown.RadioItem value={undefined}>All Region</Dropdown.RadioItem>
+					<Dropdown.RadioItem<DropdownValue> value={undefined}>
+						All Region
+					</Dropdown.RadioItem>
 
 					{regionList.map((reg) => (
-						<Dropdown.RadioItem key={reg.value} value={reg.value}>
+						<Dropdown.RadioItem<DropdownValue>
+							key={reg.value}
+							value={reg.value}>
 							{reg.label}
 						</Dropdown.RadioItem>
 					))}
