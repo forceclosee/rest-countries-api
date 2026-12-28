@@ -84,13 +84,13 @@ const RadioGroup = ({ className, ...props }: RadioGroupProps) => {
 	);
 };
 
-interface RadioItemProps<T extends string | undefined>
+interface RadioItemProps<T extends string>
 	extends Omit<BaseMenu.RadioItem.Props, "className" | "value">,
 		ClassNameProps {
 	value: T;
 }
 
-function RadioItem<T extends string | undefined>({
+function RadioItem<T extends string>({
 	children,
 	className,
 	...props

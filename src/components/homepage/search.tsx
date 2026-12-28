@@ -43,7 +43,7 @@ export default function Search() {
 	return (
 		<search className="text-sm inline-full max-inline-120">
 			<label htmlFor={inputId} className="sr-only">
-				Search Region
+				Search Country
 			</label>
 			<input
 				ref={inputRef}
