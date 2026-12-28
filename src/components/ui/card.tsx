@@ -23,7 +23,7 @@ export function CountryCard({
 			variant="country-card"
 			to="/detail/$countryCode"
 			params={{ countryCode: code }}
-			className="origin-bottom shadow-xs shadow-shadow hover:scale-102">
+			className="origin-bottom shadow-xs shadow-shadow transition-[scale] hover:scale-102">
 			<img
 				src={flag}
 				alt={`${name} flag`}
@@ -95,7 +95,7 @@ export function DetailCountryCard({
 			<img
 				src={flag}
 				alt={`${name} flag`}
-				className="aspect-512/367 origin-center object-cover max-inline-140"
+				className="aspect-512/367 origin-center object-cover shadow-sm shadow-shadow max-inline-140"
 			/>
 
 			<div className="grid gap-4.5">

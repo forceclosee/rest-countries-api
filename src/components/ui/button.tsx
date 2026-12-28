@@ -17,7 +17,7 @@ export function Button({
 			type={type}
 			{...props}
 			className={cn(
-				"flex cursor-pointer items-center justify-center font-medium text-text transition-all duration-200 trim-text *:shrink-0 active:not-disabled:scale-95 disabled:cursor-not-allowed",
+				"flex cursor-pointer items-center justify-center font-medium text-text transition-[scale] duration-200 trim-text *:shrink-0 active:not-disabled:scale-95 disabled:cursor-not-allowed",
 				{
 					"rounded-lg bg-bg-element px-4 shadow-sm shadow-shadow max-block-max min-block-10.75 squircle":
 						variant === "primary",

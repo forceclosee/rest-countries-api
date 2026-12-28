@@ -18,9 +18,9 @@ const BaseLink = ({
 		<a
 			ref={ref}
 			className={cn(
-				"transition-all duration-200 active:scale-95",
+				"active:scale-95",
 				{
-					"flex cursor-pointer items-center justify-center font-medium text-text max-block-max max-inline-max trim-text *:shrink-0":
+					"flex cursor-pointer items-center justify-center font-medium text-text transition-[scale] duration-200 max-block-max max-inline-max trim-text *:shrink-0":
 						variant !== "country-card",
 				},
 				{
