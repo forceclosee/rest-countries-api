@@ -7,17 +7,15 @@ import {
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { TanStackDevtools } from "@tanstack/react-devtools";
-
-import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
-
-import favicon from "/icon.svg";
-import globalCss from "#/styles/global.css?url";
-
 import type { QueryClient } from "@tanstack/react-query";
+import "@fontsource-variable/nunito-sans";
+
+import TanStackQueryDevtools from "#/integrations/tanstack-query/devtools";
+import { theme } from "#/lib/theme";
 import { site } from "#/lib/site";
 
-import "@fontsource-variable/nunito-sans";
-import { theme } from "#/lib/theme";
+import globalCss from "#/styles/global.css?url";
+import favicon from "/icon.svg";
 
 interface MyRouterContext {
 	queryClient: QueryClient;
@@ -32,6 +30,16 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 			{
 				name: "viewport",
 				content: "width=device-width, initial-scale=1.0",
+			},
+			{
+				name: "theme-color",
+				media: "(prefers-color-scheme: light)",
+				content: site.themeColor.light,
+			},
+			{
+				name: "theme-color",
+				media: "(prefers-color-scheme: dark)",
+				content: site.themeColor.dark,
 			},
 			{
 				title: `${site.title} | ${site.tagline}`,
