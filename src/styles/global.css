@@ -42,18 +42,14 @@
 	--max-card-width: calc((var(--max-width) - 3 * var(--card-col-gap)) / 4);
 
 	/* spacing */
-	--spacing-fluid-450: clamp(
-		1rem,
-		0.4221rem +
-		2.4653vw,
-		2rem
-	); /* 1rem - 2rem */
-	--spacing-fluid-620-r: clamp(
-		1.5rem,
-		1.7588rem +
-		-0.4044vw,
-		1.75rem
-	); /* 1.75rem - 1.5rem */
+	/* 1rem - 2rem */
+	--spacing-fluid-450: clamp(1rem, 0.4221rem + 2.4653vw, 2rem);
+
+	/* 1.75rem - 1.5rem */
+	--spacing-fluid-620-r: clamp(1.5rem, 1.7588rem + -0.4044vw, 1.75rem);
+
+	/* z-index */
+	--z-header: 200;
 }
 
 @layer base {
@@ -142,5 +138,41 @@
 	&:hover {
 		--d: 100%;
 		--p: 100%;
+	}
+}
+
+@utility root-scroll {
+	container: root-scroll / scroll-state;
+}
+
+@utility auto-hide-header {
+	position: sticky;
+	z-index: var(--z-header);
+	inset-block-start: 0;
+	background-color: var(--color-bg-element);
+	transition-property: translate, backdrop-filter;
+	transition-duration: 300ms;
+
+	/* hide header on scroll down and appear on scroll up for supported browser, header will stay sticky for unsupported browser */
+	@supports (container-type: scroll-state) {
+		/* Hide on scroll down */
+		@container root-scroll scroll-state(scrolled: block-end) {
+			translate: 0 -100%;
+		}
+
+		/* Appear on scroll back up */
+		@container root-scroll scroll-state(scrolled: block-start) {
+			translate: 0 0;
+		}
+
+		/* add backdrop blur when the page has scrolled down */
+		@container root-scroll scroll-state(scrollable: block-start) {
+			background-color: color-mix(
+				in oklch,
+				var(--color-bg-element) 75%,
+				transparent
+			);
+			backdrop-filter: blur(8px);
+		}
 	}
 }

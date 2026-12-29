@@ -109,7 +109,10 @@ function RootComponent() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="en" suppressHydrationWarning className="bg-bg-page text-text">
+		<html
+			lang="en"
+			suppressHydrationWarning
+			className="bg-bg-page text-text root-scroll">
 			<head>
 				<HeadContent />
 			</head>
