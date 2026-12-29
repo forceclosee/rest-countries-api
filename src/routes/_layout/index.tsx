@@ -72,7 +72,7 @@ function Home() {
 			)}
 
 			{safeCountries.length > 0 && (
-				<div className="flex flex-wrap justify-center gap-x-(--card-col-gap) gap-y-(--card-row-gap) max-block-max">
+				<div className="mx-auto grid gap-x-(--card-col-gap) gap-y-(--card-row-gap) inline-full max-block-max max-inline-max min-[40.5rem]:grid-cols-2 min-[62.75rem]:grid-cols-3 min-[84rem]:grid-cols-4">
 					{safeCountries.map((country) => (
 						<CountryCard
 							key={country.name}
